@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Measure-Theoretic Probability — Interactive</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <button id="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+        <aside id="sidebar">
+            <div id="sidebar-header">
+                <h1>Measure-Theoretic Probability</h1>
+                <p class="author">Billingsley / Durrett / Williams</p>
+                <div id="progress-container">
+                    <div id="progress-bar"><div id="progress-fill"></div></div>
+                    <span id="progress-text">0%</span>
+                </div>
+            </div>
+            <div id="search-container">
+                <input type="text" id="search-input" placeholder="Search topics...">
+            </div>
+            <nav id="chapter-nav"></nav>
+            <div id="sidebar-footer"><p class="copyright-notice" style="font-size:0.7rem;color:#888;margin-top:12px;text-align:center;">&copy; 2026 Hengzhe Zhao &middot; AGPL-3.0 &amp; Commercial</p>
+                <button id="reset-progress">Reset Progress</button>
+            </div>
+        </aside>
+        <main id="main-content">
+            <div id="welcome-screen">
+                <div class="welcome-hero">
+                    <h1>Measure-Theoretic Probability</h1>
+                    <h2>Rigorous Foundations of Modern Probability Theory</h2>
+                    <p class="welcome-description">
+                        Master the measure-theoretic machinery underlying modern probability:
+                        from &sigma;-algebras and abstract integration to martingales, weak convergence,
+                        and the deep limit theorems. Every proof is accompanied by interactive visualizations
+                        that build geometric intuition for abstract concepts.
+                    </p>
+                </div>
+                <div class="roadmap">
+                    <h3>What You'll Explore</h3>
+                    <div class="roadmap-parts">
+                        <div class="roadmap-part">
+                            <h4>Part A: Measure Theory Foundations</h4>
+                            <ul>
+                                <li>Ch 0: Set Systems, &sigma;-Algebras &amp; Dynkin's Theorem</li>
+                                <li>Ch 1: Outer Measures &amp; Carath&eacute;odory's Extension</li>
+                                <li>Ch 2: Lebesgue &amp; Lebesgue-Stieltjes Measures</li>
+                                <li>Ch 3: Measurable Functions &amp; Approximation</li>
+                                <li>Ch 4: Abstract Lebesgue Integration</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part B: Advanced Integration</h4>
+                            <ul>
+                                <li>Ch 5: Convergence Theorems</li>
+                                <li>Ch 6: Product Measures &amp; Fubini-Tonelli</li>
+                                <li>Ch 7: Signed Measures &amp; Hahn-Jordan</li>
+                                <li>Ch 8: Absolute Continuity &amp; Radon-Nikodym</li>
+                                <li>Ch 9: L<sup>p</sup> Spaces: Completeness &amp; Duality</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part C: Probability Foundations</h4>
+                            <ul>
+                                <li>Ch 10: Probability Spaces &amp; Kolmogorov Extension</li>
+                                <li>Ch 11: Borel-Cantelli &amp; Zero-One Laws</li>
+                                <li>Ch 12: Conditional Expectation</li>
+                                <li>Ch 13: Regular Conditional Probability</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part D: Convergence Theory</h4>
+                            <ul>
+                                <li>Ch 14: Weak Convergence &amp; Prokhorov</li>
+                                <li>Ch 15: Characteristic Functions &amp; Inversion</li>
+                                <li>Ch 16: The Central Limit Problem</li>
+                                <li>Ch 17: Laws of Large Numbers &amp; Maximal Inequalities</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part E: Martingale Theory</h4>
+                            <ul>
+                                <li>Ch 18: Discrete Martingales &amp; Decompositions</li>
+                                <li>Ch 19: Convergence &amp; Optional Stopping</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p class="welcome-start">Select a chapter from the sidebar to begin your journey into measure-theoretic probability!</p>
+            </div>
+            <div id="chapter-content" style="display:none;">
+                <div id="chapter-header">
+                    <div id="chapter-number-badge"></div>
+                    <h1 id="chapter-title"></h1>
+                    <p id="chapter-subtitle"></p>
+                </div>
+                <div id="section-tabs"></div>
+                <article id="section-content"></article>
+                <div id="exercises-panel" style="display:none;">
+                    <h3>Exercises</h3>
+                    <div id="exercises-list"></div>
+                </div>
+                <div id="chapter-nav-buttons">
+                    <button id="prev-btn" disabled>&larr; Previous</button>
+                    <span id="section-indicator"></span>
+                    <button id="next-btn">Next &rarr;</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="viz-engine.js"></script>
+
+    <!-- Chapter manifest for lazy loading -->
+    <script>
+    window.CHAPTER_MANIFEST = [
+        {number:0,  id:'ch00', title:'Set Systems, σ-Algebras & Dynkin\'s Theorem',       file:'ch00-set-systems'},
+        {number:1,  id:'ch01', title:'Outer Measures & Carathéodory\'s Extension',         file:'ch01-outer-measures'},
+        {number:2,  id:'ch02', title:'Lebesgue & Lebesgue-Stieltjes Measures',            file:'ch02-lebesgue-measures'},
+        {number:3,  id:'ch03', title:'Measurable Functions & Approximation',               file:'ch03-measurable-functions'},
+        {number:4,  id:'ch04', title:'Abstract Lebesgue Integration',                      file:'ch04-lebesgue-integration'},
+        {number:5,  id:'ch05', title:'Convergence Theorems',                               file:'ch05-convergence-theorems'},
+        {number:6,  id:'ch06', title:'Product Measures & Fubini-Tonelli',                  file:'ch06-product-measures'},
+        {number:7,  id:'ch07', title:'Signed Measures & Hahn-Jordan Decomposition',        file:'ch07-signed-measures'},
+        {number:8,  id:'ch08', title:'Absolute Continuity & the Radon-Nikodym Theorem',    file:'ch08-radon-nikodym'},
+        {number:9,  id:'ch09', title:'Lp Spaces: Completeness, Duality & Interpolation',   file:'ch09-lp-spaces'},
+        {number:10, id:'ch10', title:'Probability Spaces & Kolmogorov Extension',          file:'ch10-probability-spaces'},
+        {number:11, id:'ch11', title:'Borel-Cantelli Lemmas & Zero-One Laws',              file:'ch11-borel-cantelli'},
+        {number:12, id:'ch12', title:'Conditional Expectation: Construction & Properties',  file:'ch12-conditional-expectation'},
+        {number:13, id:'ch13', title:'Regular Conditional Probability & Disintegration',    file:'ch13-regular-conditional'},
+        {number:14, id:'ch14', title:'Weak Convergence & Prokhorov\'s Theorem',            file:'ch14-weak-convergence'},
+        {number:15, id:'ch15', title:'Characteristic Functions: Inversion & Continuity',    file:'ch15-characteristic-functions'},
+        {number:16, id:'ch16', title:'The Central Limit Problem: Lindeberg-Feller',        file:'ch16-central-limit'},
+        {number:17, id:'ch17', title:'Laws of Large Numbers & Maximal Inequalities',       file:'ch17-laws-large-numbers'},
+        {number:18, id:'ch18', title:'Discrete Martingales: Decompositions & Inequalities', file:'ch18-discrete-martingales'},
+        {number:19, id:'ch19', title:'Martingale Convergence & Optional Stopping',          file:'ch19-martingale-convergence'}
+    ];
+    </script>
+
+    <script src="app.js"></script>
+</body>
+</html>
